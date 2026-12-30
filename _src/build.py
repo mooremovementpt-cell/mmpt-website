@@ -19,6 +19,7 @@ SOCIAL = [('Instagram', 'https://www.instagram.com/noahmoorept/'),
 RATING = '5.0 from 49 Google reviews'
 
 # name, anchor, text on the areas page. Add a suburb here and it appears across the site.
+# The first 8 are also listed in the footer.
 SUBURBS = [
     ('Ballarat Central', 'ballarat-central', 'Close to work or home, whichever suits. Meet Noah at IronOak Gym just south of the centre, or book a mobile session at your place around your work day.'),
     ('Mount Pleasant', 'mount-pleasant', 'This is home base. IronOak Gym is at 898 Humffray St South, so Mount Pleasant locals get a full gym setup on their doorstep. Mobile sessions are available too.'),
@@ -28,7 +29,23 @@ SUBURBS = [
     ('Delacombe', 'delacombe', 'If you have a garage or a bit of backyard, you have enough room to train. Noah brings the gear to Delacombe for 45 or 60 minute sessions.'),
     ('Buninyong', 'buninyong', 'Skip the trip into town. Mobile sessions come to you in Buninyong, or head up to IronOak Gym in Mount Pleasant when you want racks, machines and turf.'),
     ('Mount Clear', 'mount-clear', 'You are close to IronOak Gym in Mount Pleasant, so gym and home sessions are both easy. You can also do a mix of the two.'),
+    ('Lucas', 'lucas', 'Lucas is mostly newer homes, and a double garage makes a great training space. Noah brings the bench, weights and plan to you.'),
+    ('Lake Wendouree', 'lake-wendouree', 'Train at home, or make the most of the outdoors with a session in a nearby open space. Suits people who like fresh air more than a gym floor.'),
+    ('Ballarat North', 'ballarat-north', 'Mobile sessions save you crossing town before or after work. Go 1:1, or split the session with your partner or a friend.'),
+    ('Miners Rest', 'miners-rest', 'No need to drive into Ballarat to see a trainer. Noah comes out to Miners Rest with everything you need for a full session.'),
+    ('Ballarat East', 'ballarat-east', 'Pick what suits your week: a home session in Ballarat East, or the full gym at IronOak in neighbouring Mount Pleasant.'),
+    ('Golden Point', 'golden-point', 'You are right next to Mount Pleasant, so IronOak Gym is an easy choice. Want privacy while you build confidence? Start at home instead.'),
+    ('Redan', 'redan', 'Close to both the centre of town and IronOak Gym. Good for regular gym coaching, with a home session as a backup in busy weeks.'),
+    ('Newington', 'newington', 'Home sessions in Newington run for 45 or 60 minutes. A lounge room or small backyard is usually plenty of space to start.'),
+    ('Canadian', 'canadian', 'A short trip to IronOak Gym if you want racks and machines, or have Noah set up at your place and skip the trip.'),
+    ('Mount Helen', 'mount-helen', 'Studying, working or raising a family in Mount Helen? Train at home around your timetable, or meet Noah at IronOak Gym.'),
+    ('Brown Hill', 'brown-hill', 'On the north-east side of town, mobile PT means no cross-town drive. Your program, equipment and coaching all arrive together.'),
+    ('Black Hill', 'black-hill', 'New to exercise or getting back into it? Start in your own space in Black Hill, at your own level, with Noah teaching each movement.'),
+    ('Winter Valley', 'winter-valley', 'Set up in the garage, the backyard or a spare room. Noah brings the gear to Winter Valley and builds the program around your goals.'),
+    ('Creswick', 'creswick', 'Outside Ballarat but still covered. Noah travels to Creswick for mobile sessions, so you get in-person coaching without the drive.'),
 ]
+
+AZ = sorted(SUBURBS)
 
 def pic(name, alt, sizes='(max-width:640px) 100vw, 50vw', cls='photo', eager=False):
     m = IMG[name]; ws = m['ws']; w = ws[min(1, len(ws) - 1)]
@@ -42,7 +59,7 @@ BOOK = '<a class="btn" href="/contact">Book your free session</a>'
 CALL = f'<a class="btn alt" href="tel:{TEL}">Call {PHONE}</a>'
 def ticks(*x): return '<ul class="ticks">' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
 def steps(*x): return '<ol class="steps">' + ''.join(f'<li>{i}</li>' for i in x) + '</ol>'
-def suburbs(): return '<ul class="suburbs">' + ''.join(f'<li><a href="/areas#{a}">{n}</a></li>' for n, a, _ in SUBURBS) + '</ul>'
+def suburbs(): return '<ul class="suburbs">' + ''.join(f'<li><a href="/areas#{a}">{n}</a></li>' for n, a, _ in AZ) + '</ul>'
 def quote(text, who): return f'<div class="card"><p>{STARS}</p><blockquote><p>{text}</p></blockquote><p class="who">{who}</p></div>'
 def faq(items, title='Common questions'):
     return (f'<section><div class="wrap narrow"><h2>{title}</h2>' + ''.join(f'<details class="q"><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + '</div></section>')
@@ -127,9 +144,9 @@ P['ironoak'] = dict(path='/ironoak', nav='IronOak Gym', title='IronOak Gym Perso
         ('What if I would rather train at home?', 'Have a look at <a href="/mobile-pt">mobile personal training</a>. Noah brings the equipment to you.')], 'IronOak Gym PT questions') + cta('Try a session at IronOak for free'))
 
 P['areas'] = dict(path='/areas', nav='Areas', title='Personal Trainer Service Areas in Ballarat | Moore Movement',
- desc='Personal training in Ballarat Central, Mount Pleasant, Sebastopol, Alfredton, Wendouree, Delacombe, Buninyong and Mount Clear. Gym or mobile PT.', body=
+ desc=f'Personal training in {len(SUBURBS)} Ballarat areas, including Alfredton, Buninyong, Delacombe, Lucas, Sebastopol and Wendouree. Gym or mobile PT.', body=
  hero('Personal training across Ballarat', '<p>Train at IronOak Gym in Mount Pleasant, or book mobile PT in your suburb. Here is where Noah works.</p>', 'ironoak-gym-turf-area', 'Turf area at IronOak Gym in Mount Pleasant, Ballarat', crumb('Areas'))
- + '<section class="tint"><div class="wrap"><h2>Suburbs Noah covers</h2><div class="grid two">' + ''.join(f'<div class="card" id="{a}"><h3>Personal trainer in {n}</h3><p>{t}</p></div>' for n, a, t in SUBURBS)
+ + '<section class="tint"><div class="wrap"><h2>Suburbs Noah covers</h2><div class="grid two">' + ''.join(f'<div class="card" id="{a}"><h3>Personal trainer in {n}</h3><p>{t}</p></div>' for n, a, t in AZ)
  + '''</div></div></section><section><div class="wrap narrow"><h2>Don't see your suburb?</h2><p>Noah covers Ballarat and surrounds, so it is worth asking. Send your suburb through and he will tell you if he can get there.</p><p>Compare <a href="/mobile-pt">mobile personal training</a> with <a href="/ironoak">training at IronOak Gym</a>.</p></div></section>''' + cta())
 
 P['about-us'] = dict(path='/about-us', nav='About', title='About Noah, Ballarat Personal Trainer | Moore Movement',
@@ -216,7 +233,7 @@ def page(key, p):
 </main>
 <footer><div class="wrap"><div class="fcols"><div><h2>Moore Movement Personal Training</h2><p>Personal trainer in Ballarat. Sessions at IronOak Gym and mobile PT at your home.</p><p>898 Humffray St South<br>Mount Pleasant VIC 3350</p><p><a href="tel:{TEL}">{PHONE}</a>{MAIL}</p></div>
 <div><h2>Training</h2><ul>{foot(['our-services', 'mobile-pt', 'ironoak', 'areas'])}</ul></div><div><h2>Moore Movement</h2><ul>{foot(['about-us', 'reviews', 'contact'])}{''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL)}</ul></div>
-<div><h2>Areas</h2><ul>{''.join(f'<li><a href="/areas#{a}">{n}</a></li>' for n, a, _ in SUBURBS)}</ul></div></div><p class="fine">© 2026 Moore Movement Personal Training. All rights reserved.</p></div></footer>
+<div><h2>Areas</h2><ul>{''.join(f'<li><a href="/areas#{a}">{n}</a></li>' for n, a, _ in SUBURBS[:8])}<li><a href="/areas">See all areas</a></li></ul></div></div><p class="fine">© 2026 Moore Movement Personal Training. All rights reserved.</p></div></footer>
 {bar}
 {ADS}
 </body>
