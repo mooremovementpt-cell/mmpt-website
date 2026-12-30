@@ -1,0 +1,5 @@
+/home            /              301
+/services        /our-services  301
+/about           /about-us      301
+/iron-oak        /ironoak       301
+/_src/*          /404.html      404!

@@ -1,0 +1,142 @@
+{
+ "noah-coaching-client-ironoak-gym": {
+  "w": 1367,
+  "h": 1709,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "noah-moore-personal-trainer-ballarat": {
+  "w": 1367,
+  "h": 1367,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "mobile-personal-trainer-ballarat": {
+  "w": 1500,
+  "h": 1750,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ironoak-gym-ballarat-floor": {
+  "w": 1000,
+  "h": 562,
+  "ws": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "ironoak-gym-turf-area": {
+  "w": 1834,
+  "h": 1283,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ironoak-gym-weights-area": {
+  "w": 1834,
+  "h": 1283,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ironoak-gym-dumbbells": {
+  "w": 1920,
+  "h": 1282,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "bench-press-coaching-ballarat": {
+  "w": 1204,
+  "h": 1505,
+  "ws": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "deadlift-training-ballarat": {
+  "w": 1152,
+  "h": 1440,
+  "ws": [
+   480,
+   800,
+   1152
+  ]
+ },
+ "sled-push-training": {
+  "w": 361,
+  "h": 451,
+  "ws": [
+   361
+  ]
+ },
+ "ski-erg-training": {
+  "w": 361,
+  "h": 451,
+  "ws": [
+   361
+  ]
+ },
+ "lucas-transformation-1": {
+  "w": 1080,
+  "h": 810,
+  "ws": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "lucas-transformation-2": {
+  "w": 1080,
+  "h": 810,
+  "ws": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "lucas-transformation-3": {
+  "w": 1080,
+  "h": 810,
+  "ws": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "lucas-transformation-4": {
+  "w": 1080,
+  "h": 810,
+  "ws": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "lucas-transformation-5": {
+  "w": 1080,
+  "h": 810,
+  "ws": [
+   480,
+   800,
+   1080
+  ]
+ }
+}
