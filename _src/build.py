@@ -200,6 +200,10 @@ def schema(key, p):
 CSS = re.sub(r'\s*\n\s*', '', (ROOT / 'css/site.css').read_text())
 # Google Ads tag, loaded after the page so it never slows the first view.
 ADS = "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-16938612354');addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=AW-16938612354';document.head.append(s)},1500)})</script>"
+# The thank-you page counts an enquiry in Google Ads, and loads the tag at once so quick exits still count.
+ENQUIRY = 'AW-16938612354/jMe0CMj-6NgdEILt-ow_'
+ADS_THANKS = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-16938612354');"
+              f"gtag('event','conversion',{{'send_to':'{ENQUIRY}'}})</script><script async src=\"https://www.googletagmanager.com/gtag/js?id=AW-16938612354\"></script>")
 
 def page(key, p):
     cur = lambda k: ' aria-current="page"' if k == key else ''
@@ -235,7 +239,7 @@ def page(key, p):
 <div><h2>Training</h2><ul>{foot(['our-services', 'mobile-pt', 'ironoak', 'areas'])}</ul></div><div><h2>Moore Movement</h2><ul>{foot(['about-us', 'reviews', 'contact'])}{''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in SOCIAL)}</ul></div>
 <div><h2>Areas</h2><ul>{''.join(f'<li><a href="/areas#{a}">{n}</a></li>' for n, a, _ in SUBURBS[:8])}<li><a href="/areas">See all areas</a></li></ul></div></div><p class="fine">© 2026 Moore Movement Personal Training. All rights reserved.</p></div></footer>
 {bar}
-{ADS}
+{ADS_THANKS if key == 'thank-you' else ADS}
 </body>
 </html>
 '''
